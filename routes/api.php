@@ -1,9 +1,11 @@
 ﻿<?php
+
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CourseController; // Vérifie bien cette ligne
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CourseController;
+
+// La route doit être écrite comme ceci :
+Route::get('/courses', [CourseController::class, 'index']);
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-
-Route::middleware('auth:sanctum')->get('/courses', [CourseController::class, 'index']);
