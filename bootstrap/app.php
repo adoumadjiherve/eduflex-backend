@@ -11,10 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        
+    ->withMiddleware(function (Middleware $middleware) {
+        // 1. On ignore le CSRF pour l'API
+        $middleware->validateCsrfTokens(except: [
+            'api/*',
+        ]);
+
+        // 2. On s'assure que les routes API sont prêtes
         $middleware->statefulApi();
     })
-    ->withExceptions(function (Exceptions $exceptions): void {
+    ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
