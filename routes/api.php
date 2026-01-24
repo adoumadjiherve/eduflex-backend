@@ -9,3 +9,8 @@ use App\Http\Controllers\AuthController;
 Route::get('/courses', [CourseController::class, 'index']);
 
 Route::post('/register', [AuthController::class, 'register']);
+
+Route::get('/migrate-db', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate:fresh --force');
+    return "Base de données réinitialisée et tables créées !";
+});
