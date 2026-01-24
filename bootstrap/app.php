@@ -12,13 +12,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // 1. On ignore le CSRF pour l'API
+        // Cette fonction ajoute les headers CORS à chaque réponse de manière simple
+        $middleware->postRender(function ($response) {
+            $response->headers->set('Access-Control-Allow-Origin', '*');
+            $response->headers->set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+            $response->headers->set('Access-Control-Allow-Headers', 'Origin, Content-Type, Accept, Authorization, X-Requested-With');
+            return $response;
+        });
+
         $middleware->validateCsrfTokens(except: [
             'api/*',
         ]);
-
-        // 2. On s'assure que les routes API sont prêtes
-        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
