@@ -10,7 +10,17 @@ use Illuminate\Support\Facades\Artisan;
 // La route doit être écrite comme ceci :
 Route::get('/courses', [CourseController::class, 'index']);
 
+
 Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('auth:sanctum')->get('/courses', [CourseController::class, 'index']);
+
+Route::get('/', function () {
+    return response()->json([
+        'status' => 'EDUFLEX API is running'
+    ]);
+});
+
 
 Route::get('/migrate-db', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate:fresh --force');
