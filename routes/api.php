@@ -13,7 +13,9 @@ Route::get('/courses', [CourseController::class, 'index']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
 Route::middleware('auth:sanctum')->get('/courses', [CourseController::class, 'index']);
+
 
 Route::get('/', function () {
     return response()->json([
