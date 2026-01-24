@@ -1,6 +1,12 @@
 # Utilisation de l'image PHP officielle avec Apache
 FROM php:8.2-apache
 
+
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    && docker-php-ext-install pdo_pgsql pgsql
+
+
 # Installation des dépendances système nécessaires
 RUN apt-get update && apt-get install -y \
     libpng-dev \
